@@ -46,8 +46,6 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .arco::before{content:"";position:absolute;left:16%;right:16%;top:4%;bottom:0;border-radius:999px 999px 0 0;border:3px solid #e69e4c;border-bottom:0;background:linear-gradient(180deg,#e69e4c33,#e69e4c0d);box-shadow:0 0 50px #e69e4c55}
 .arco .heroi{position:absolute;left:50%;bottom:0;height:94%;width:auto;max-width:none;transform:translateX(-50%);transition:opacity .22s;filter:drop-shadow(0 0 22px #e69e4caa)}
 .selo{position:absolute;z-index:2;left:0;bottom:9%;max-width:250px;padding:16px 22px;border-radius:24px 24px 24px 6px;background:var(--vinho);color:#f7f0e9;font:italic 700 20px/1.25 Lato,sans-serif}
-#troca{position:absolute;z-index:2;right:0;top:4%;min-height:40px;padding:0 16px;font-size:14px;background:#fbf8f5;border-color:var(--vinho);color:var(--vinho)}
-#troca:hover{background:#fff}
 
 /* vitrine */
 .vitrine{border:1px solid #543323;background:var(--vinho);color:#f7f0e9;border-radius:36px;margin:0 max(1.5vw,10px);padding:clamp(28px,4.4vw,56px)}
@@ -354,6 +352,12 @@ footer ul{gap:12px}
 .cartao-p:hover .seta{filter:brightness(1.12)}
 .stack{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:700px){.stack{grid-template-columns:1fr}}
+
+.seta-p{position:absolute;z-index:2;top:50%;width:42px;height:42px;margin-top:-21px;display:grid;place-items:center;border:1px solid #f0a24acc;border-radius:3px;background:#150c07ee;color:#f5c27d;font:700 20px/1 Lato,sans-serif;cursor:pointer;box-shadow:0 0 18px #f0a24a33;transition:background .15s,color .15s}
+.seta-p:hover{background:linear-gradient(180deg,#f5c27d,#d98a2f);color:#1a0d05}
+.seta-p:focus-visible{outline:3px solid #f5c27d;outline-offset:3px}
+.seta-p.ant{left:-8px}.seta-p.prox{right:-8px}
+.heroi2.px{image-rendering:pixelated;height:86%!important;filter:drop-shadow(0 6px 0 #00000055)}
 </style>
 </head>
 <body>
@@ -454,7 +458,7 @@ footer ul{gap:12px}
   <p><b>Indicadores:</b> vendas e margem, fluxo de caixa, estoque, produtividade, prazos de entrega, qualidade e orçado contra realizado.</p>
  </div>
  <div class="fora2">
-  <div class="arco peq"><img class="heroi2" id="heroi" style="transition:opacity .22s" src="img/p-elyrenna.webp" alt="Elfa estudiosa de óculos, segurando um livro"><button class="bt" id="troca" type="button">Trocar personagem</button></div>
+  <div class="arco peq"><img class="heroi2" id="heroi" style="transition:opacity .22s" src="img/p-elyrenna.webp" alt="Elfa estudiosa de óculos, segurando um livro"><button class="seta-p ant" id="troca-ant" type="button" aria-label="Personagem anterior">←</button><button class="seta-p prox" id="troca" type="button" aria-label="Próximo personagem">→</button></div>
   <div class="balao"><b>Fora do escritório</b><p>Nas horas vagas eu mestro e crio <b>RPG de mesa</b>. Já lancei um jogo, o Bornal de Guerra, que está no GitHub. E tem o Mitology, com as regras abertas. Os personagens desta página saíram desse mundo.</p></div>
  </div>
 </div></section>
@@ -521,13 +525,13 @@ footer ul{gap:12px}
  lista();
 }
 {
- const elenco=[['elyrenna','Elfa estudiosa de óculos, segurando um livro'],['geleiras','Anã inventora de tranças ruivas e óculos de proteção'],['drumhuldar','Anão artífice com cristais azuis no avental']];
+ const elenco=[['elyrenna','Elfa estudiosa de óculos, segurando um livro',0],['cume','Elfo cartógrafo sorrindo, com mapas e uma bandeira nas costas',0],['px-cacador-elfo-f','Caçadora elfa de capuz verde, com arco',1],['px-cacador-elfo-m','Caçador elfo de capuz verde, com arco',1],['geleiras','Anã inventora de tranças ruivas e óculos de proteção',0],['drumhuldar','Anão artífice com cristais azuis no avental',0],['px-paladino-anao-f','Paladina anã de armadura e elmo',1],['px-paladino-anao-m','Paladino anão de armadura e elmo',1],['bordos','Lebre arqueira com capa de folhas de outono',0],['px-druida-folken-f','Druida folken coberta de folhas',1],['px-druida-folken-m','Druida folken com chifres e folhas',1]];
  const h=document.getElementById('heroi');let i=0;
- document.getElementById('troca').addEventListener('click',()=>{
-  i=(i+1)%elenco.length;const [a,t]=elenco[i],n=new Image();
-  n.onload=()=>{h.style.opacity=0;setTimeout(()=>{h.src=n.src;h.alt=t;h.style.opacity=1},220)};
-  n.src=`img/p-${a}.webp`;
- });
+ const vai=d=>{i=(i+d+elenco.length)%elenco.length;const [a,t,px]=elenco[i],n=new Image();
+  n.onload=()=>{h.style.opacity=0;setTimeout(()=>{h.src=n.src;h.alt=t;h.classList.toggle('px',!!px);h.style.opacity=1},220)};
+  n.src=a.startsWith('px-')?`img/${a}.webp`:`img/p-${a}.webp`};
+ document.getElementById('troca').addEventListener('click',()=>vai(1));
+ document.getElementById('troca-ant').addEventListener('click',()=>vai(-1));
 }
 </script>
 </body>
