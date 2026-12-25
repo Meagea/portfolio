@@ -363,6 +363,45 @@ footer ul{gap:12px}
 .cens{align-items:center}.cen-r{font:800 11px/1 Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:#f0a24a;margin-right:4px}
 .dividido>div:first-child{min-width:0}.dividido table{width:100%;table-layout:auto}.dividido td.some{font-size:.92em;white-space:nowrap}.dividido th,.dividido td{padding-left:10px;padding-right:10px}.dividido td.n,.dividido th.n{white-space:nowrap}
 @media(max-width:1180px){.dividido .un{display:none}}
+
+/* ORGANIZACAO: eyebrow, cabecalhos, tecnologias, chips */
+.ey{display:block;font:800 11px/1 var(--arc);letter-spacing:.24em;text-transform:uppercase;color:#f0a24a;margin-bottom:12px}
+.cab{text-align:center;margin-bottom:34px}
+.faco .itens article{padding:24px 22px 26px;border:1px solid #f0a24a55;border-radius:4px;background:linear-gradient(170deg,#241309cc,#0d0705cc)}
+.faco .itens article:hover{border-color:#f0a24a;box-shadow:0 0 28px #f0a24a2b}
+.faco .itens{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+.tec li{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 8px 16px;border:1px solid #f0a24a44;border-radius:4px;background:linear-gradient(170deg,#241309aa,#0d0705aa);transition:border-color .2s,box-shadow .2s}
+.tec li:hover{border-color:#f0a24a;box-shadow:0 0 24px #f0a24a33}
+.tec .mono{width:46px;height:46px;display:grid;place-items:center;border:1px solid #f0a24a99;border-radius:4px;background:#150c07;color:#f5c27d;font:900 17px/1 var(--arc);letter-spacing:.02em;box-shadow:inset 0 0 14px #f0a24a1f}
+.tec b{font-size:14px;font-weight:700;color:#f3e3cf;text-align:center}
+.tec-mais{margin-top:22px;text-align:center;font-size:15px;line-height:1.6;color:#d9c3a8}.tec-mais b{color:#f5c27d}
+.pe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:6px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-size:12px;padding:4px 9px;border:1px solid #f0a24a55;border-radius:999px;color:#e9d4bb;background:#f0a24a12}
+.go{flex:none;width:30px;height:30px;display:grid;place-items:center;border:1px solid #f0a24a99;border-radius:50%;color:#f0a24a;font-size:14px}
+#destaques>.ey{text-align:left}
+@media(max-width:1000px){.tec{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.tec{grid-template-columns:repeat(3,minmax(0,1fr))}.cab{margin-bottom:24px}}
+
+.prop{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px 56px;align-items:start;padding:34px;border:1px solid #f0a24a66;border-radius:4px;background:linear-gradient(170deg,#241309dd,#0d0705dd);box-shadow:0 0 40px #f0a24a1f}
+.prop h2{font-size:clamp(26px,3vw,38px)}.prop-t p{margin-top:12px;color:#e9d4bb}
+.prop-c{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}.prop-c li{display:flex;align-items:center;gap:12px}
+.prop-c span{width:34px;height:34px;display:grid;place-items:center;border:1px solid #f0a24a88;border-radius:4px;color:#f0a24a;font:800 13px var(--arc)}
+.prop-c a{color:#f5c27d;text-decoration:none;border-bottom:1px solid #f0a24a66}
+#form-prop{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#form-prop label{display:grid;gap:6px;font:800 11px/1 var(--arc);letter-spacing:.14em;text-transform:uppercase;color:#f0a24a}
+#form-prop .larga,#form-prop button,.prop-aviso{grid-column:1/-1}
+#form-prop input,#form-prop select,#form-prop textarea{font:400 16px/1.4 Lato,sans-serif;letter-spacing:0;text-transform:none;color:#f3e3cf;background:#150c07;border:1px solid #f0a24a55;border-radius:3px;padding:12px 14px;width:100%}
+#form-prop textarea{resize:vertical;min-height:110px}
+#form-prop input:focus,#form-prop select:focus,#form-prop textarea:focus{outline:2px solid #f5c27d;outline-offset:1px}
+#form-prop button{justify-self:start;cursor:pointer}
+.prop-aviso{min-height:1.2em;margin:0;font-size:14px;color:#f5c27d}
+@media(max-width:900px){.prop{grid-template-columns:1fr;padding:24px}#form-prop{grid-template-columns:1fr}}
+.prop-c li[hidden]{display:none}
+@media(max-width:700px){.dividido td.some{white-space:normal}.dividido td.n,.dividido th.n{white-space:normal}.dividido th,.dividido td{padding-left:6px;padding-right:6px}.dividido table{font-size:15px}}
+.quadro{overflow-x:auto}html,body{overflow-x:clip}
+@media(max-width:700px){th{white-space:normal;letter-spacing:.08em}}
 </style>
 </head>
 <body>
@@ -387,6 +426,7 @@ footer ul{gap:12px}
 
 <main>
 <section class="vitrine" id="destaques">
+ <span class="ey">Trabalhos selecionados</span>
  <h2>Projetos em destaque</h2>
  <p>Alguns dos projetos que construí. Os dois primeiros têm demonstração logo abaixo, com dados fictícios.</p>
  <div class="cards">
@@ -438,29 +478,32 @@ footer ul{gap:12px}
 
 <section class="faixa" id="faco"><div class="meio faco">
  <div>
-  <h2>Como posso ajudar</h2>
+  <div class="cab"><span class="ey">O que eu faço</span><h2>Como posso ajudar</h2></div>
   <div class="itens">
    <article><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7.5 16.5v-3M11.5 16.5v-5M15.5 16.5v-2"/><path class="a" d="M6.5 9.5l4-2.5 3.5 2 4-3"/></svg></span><h3>Painéis e indicadores</h3><p>Painéis em Power BI e na web para acompanhar prazo, custo, entregas e estoque.</p></article>
    <article><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9.5" cy="6" rx="5.5" ry="2.5"/><path d="M4 6v6c0 1.4 2.5 2.5 5.5 2.5M15 6v2.5M4 12v5.5c0 1.4 2.5 2.5 5.5 2.5"/><path class="a" d="M21 16.5a4 4 0 1 1-1.2-2.8M21 11.5V14h-2.5"/></svg></span><h3>Automação de dados</h3><p>Rotinas em Python e SQL que leem o ERP e entregam o dado pronto, sem planilha manual.</p></article>
    <article><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M6 6.5h.01M8.5 6.5h.01"/><rect class="a" x="9" y="12.5" width="6" height="4.5" rx="1"/><path class="a" d="M10.5 12.5V11a1.5 1.5 0 0 1 3 0v1.5"/></svg></span><h3>Sistemas sob medida</h3><p>Aplicações web com login, perfis de acesso, banco próprio e cópia de segurança.</p></article>
+   <article><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path class="a" d="M9 13h6M9 17h4"/></svg></span><h3>Relatórios em qualquer formato</h3><p>Excel, PDF ou painel: o relatório sai no formato que o time já usa, sem retrabalho.</p></article>
   </div>
  </div>
 </div></section>
 
+<section class="faixa" id="tecnologias"><div class="meio">
+ <div class="cab"><span class="ey">Minhas ferramentas</span><h2>Tecnologias com que trabalho</h2></div>
+ <ul class="tec"><li><span class="mono">Py</span><b>Python</b></li><li><span class="mono">JS</span><b>JavaScript</b></li><li><span class="mono">TS</span><b>TypeScript</b></li><li><span class="mono">SQL</span><b>SQL</b></li><li><span class="mono">PG</span><b>PostgreSQL</b></li><li><span class="mono">Or</span><b>Oracle DB</b></li><li><span class="mono">Sq</span><b>SQLite</b></li><li><span class="mono">BI</span><b>Power BI</b></li><li><span class="mono">Xl</span><b>Excel</b></li><li><span class="mono">Fl</span><b>Flask</b></li><li><span class="mono">No</span><b>Node.js</b></li><li><span class="mono">Re</span><b>React</b></li><li><span class="mono">Nx</span><b>Next.js</b></li><li><span class="mono">Tw</span><b>Tailwind CSS</b></li></ul>
+ <p class="tec-mais"><b>Também:</b> PL/pgSQL, Java, PowerShell, Shell, Batch, pandas, DAX, RLS (segurança por linha), Vite, Electron, Capacitor, HTML e CSS, com login, perfis de acesso e backup.</p>
+ <p class="tec-mais"><b>Indicadores:</b> vendas e margem, fluxo de caixa, estoque, produtividade, prazos de entrega, qualidade e orçado contra realizado.</p>
+</div></section>
+
 <section class="faixa" id="ferramentas"><div class="meio">
+ <span class="ey">Mais trabalhos</span>
  <h2>Outros projetos</h2>
  <div class="obras">
-  <article class="obra"><span class="tag">Atendimento</span><h3>Central de Atendimento</h3><p>Um canal único de WhatsApp para atender as unidades, com fila e transferência entre atendentes. Validado em simulador; falta ligar à conta oficial.</p></article>
-  <article class="obra"><span class="tag">Aplicativo móvel</span><h3>App de Campo</h3><p>Protótipo aprovado para Android e iPhone.</p></article>
-  <article class="obra"><span class="tag">Formulários</span><h3>Procedimentos Internos</h3><p>Reembolso e justificativa de ponto resolvidos no navegador, com documento pronto para imprimir ou enviar em Excel.</p></article>
-  <article class="obra"><span class="tag">Tributário</span><h3>Espaço contábil</h3><p>Protótipo para entender o impacto da reforma tributária, com dados fictícios e sem valor fiscal. <a href="https://meagea.github.io/ferramenta_receita/">Abrir a demonstração</a>.</p></article>
-  <article class="obra"><span class="tag">Fiscal</span><h3>Simples Nacional</h3><p>Apuração mensal dos prestadores de serviço, com carteira separada por empresa.</p></article>
- </div>
- <div class="stack">
-  <p><b>Linguagens:</b> Python, JavaScript, TypeScript, SQL, PL/pgSQL, Java, PowerShell, Shell e Batch.</p>
-  <p><b>Dados:</b> PostgreSQL, Oracle DB, SQLite, RLS (segurança por linha), pandas, Power BI, DAX e Excel.</p>
-  <p><b>Sistemas:</b> Flask, Node.js, React, Next.js, Vite, Tailwind CSS, Electron e Capacitor, com HTML e CSS, login, perfis de acesso e backup.</p>
-  <p><b>Indicadores:</b> vendas e margem, fluxo de caixa, estoque, produtividade, prazos de entrega, qualidade e orçado contra realizado.</p>
+  <article class="obra"><span class="tag">Atendimento</span><h3>Central de Atendimento</h3><p>Um canal único de WhatsApp para atender as unidades, com fila e transferência entre atendentes. Validado em simulador; falta ligar à conta oficial.</p><div class="pe"><ul class="chips"><li>WhatsApp</li><li>Fila</li><li>Transferência</li></ul><span class="go" aria-hidden="true">↗</span></div></article>
+  <article class="obra"><span class="tag">Aplicativo móvel</span><h3>App de Campo</h3><p>Protótipo aprovado para Android e iPhone.</p><div class="pe"><ul class="chips"><li>Android</li><li>iPhone</li><li>Protótipo</li></ul><span class="go" aria-hidden="true">↗</span></div></article>
+  <article class="obra"><span class="tag">Formulários</span><h3>Procedimentos Internos</h3><p>Reembolso e justificativa de ponto resolvidos no navegador, com documento pronto para imprimir ou enviar em Excel.</p><div class="pe"><ul class="chips"><li>Navegador</li><li>Excel</li><li>Impressão</li></ul><span class="go" aria-hidden="true">↗</span></div></article>
+  <article class="obra"><span class="tag">Tributário</span><h3>Espaço contábil</h3><p>Protótipo para entender o impacto da reforma tributária, com dados fictícios e sem valor fiscal. <a href="https://meagea.github.io/ferramenta_receita/">Abrir a demonstração</a>.</p><div class="pe"><ul class="chips"><li>Reforma tributária</li><li>Protótipo</li></ul><span class="go" aria-hidden="true">↗</span></div></article>
+  <article class="obra"><span class="tag">Fiscal</span><h3>Simples Nacional</h3><p>Apuração mensal dos prestadores de serviço, com carteira separada por empresa.</p><div class="pe"><ul class="chips"><li>Apuração mensal</li><li>Carteira</li></ul><span class="go" aria-hidden="true">↗</span></div></article>
  </div>
  <div class="fora2">
   <div class="arco peq"><img class="heroi2" id="heroi" style="transition:opacity .22s" src="img/p-elyrenna.webp" alt="Elfa estudiosa de óculos, segurando um livro"><button class="seta-p ant" id="troca-ant" type="button" aria-label="Personagem anterior">←</button><button class="seta-p prox" id="troca" type="button" aria-label="Próximo personagem">→</button></div>
@@ -469,8 +512,27 @@ footer ul{gap:12px}
 </div></section>
 </main>
 
+<section class="faixa" id="proposta"><div class="meio">
+ <div class="prop">
+  <div class="prop-t">
+   <span class="ey">Vamos trabalhar juntos</span>
+   <h2>Tem um projeto em mente?</h2>
+   <p>Conte o que você precisa. Respondo com um caminho e um prazo, sem compromisso.</p>
+   <ul class="prop-c"><li id="prop-mail" hidden><span aria-hidden="true">✉</span><a id="mail-link" href="#"></a></li><li><span aria-hidden="true">in</span><a href="https://www.linkedin.com/in/flpschmidt/">linkedin.com/in/flpschmidt</a></li></ul>
+  </div>
+  <form id="form-prop" novalidate>
+   <label>Seu nome<input name="nome" type="text" autocomplete="name" required></label>
+   <label>Seu e-mail<input name="email" type="email" autocomplete="email" required></label>
+   <label class="larga">Tipo de projeto<select name="tipo"><option>Painel ou dashboard</option><option>Automação de dados</option><option>Sistema sob medida</option><option>Relatórios</option><option>Outro</option></select></label>
+   <label class="larga">Conte sobre o projeto<textarea name="msg" rows="4" required></textarea></label>
+   <button class="bt pessego" type="submit">Enviar mensagem <span aria-hidden="true">↗</span></button>
+   <p class="prop-aviso" id="prop-aviso" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</div></section>
+
 <footer class="faixa" id="contato"><div class="meio">
- <div><h2>Tem um projeto ou uma planilha pedindo socorro?</h2><p>Estou aberto a projetos pontuais. Me chama no LinkedIn e conta o que você precisa.</p><a class="bt pessego" href="https://www.linkedin.com/in/flpschmidt/">Falar no LinkedIn <span aria-hidden="true">↗</span></a></div>
+ <div><h2>Prefere falar direto?</h2><p>Estou aberto a projetos pontuais. Me chama no LinkedIn ou use o formulário acima.</p><a class="bt pessego" href="https://www.linkedin.com/in/flpschmidt/">Falar no LinkedIn <span aria-hidden="true">↗</span></a></div>
  <div><h4>Navegue</h4><ul><li><a href="#destaques">Projetos</a></li><li><a href="#portal">Dashboard</a></li><li><a href="#precos">Tabela de Preço</a></li></ul></div>
  <div><h4>Perfis</h4><ul><li><a href="https://www.linkedin.com/in/flpschmidt/">LinkedIn</a></li><li><a href="https://github.com/Meagea">GitHub</a></li></ul></div>
 </div>
@@ -571,6 +633,15 @@ footer ul{gap:12px}
  document.getElementById('troca').addEventListener('click',()=>vai(1));
  document.getElementById('troca-ant').addEventListener('click',()=>vai(-1));
 }
+
+ // Contato: abre o e-mail do visitante já preenchido (página estática, sem servidor)
+ const EMAIL_CONTATO='schmidt.flp19@gmail.com';
+ if(EMAIL_CONTATO){const a=document.getElementById('mail-link');a.href='mailto:'+EMAIL_CONTATO;a.textContent=EMAIL_CONTATO;document.getElementById('prop-mail').hidden=false}
+ document.getElementById('form-prop').addEventListener('submit',e=>{e.preventDefault();const f=e.target,av=document.getElementById('prop-aviso');
+  if(!f.nome.value.trim()||!f.email.value.trim()||!f.msg.value.trim()){av.textContent='Preencha nome, e-mail e a mensagem.';return}
+  if(!EMAIL_CONTATO){av.textContent='O e-mail de contato ainda não foi configurado.';return}
+  const c=`Nome: ${f.nome.value}\nE-mail: ${f.email.value}\nTipo: ${f.tipo.value}\n\n${f.msg.value}`;
+  location.href=`mailto:${EMAIL_CONTATO}?subject=${encodeURIComponent('Projeto: '+f.tipo.value)}&body=${encodeURIComponent(c)}`;av.textContent='Abrindo o seu programa de e-mail...'});
 </script>
 </body>
 </html>
