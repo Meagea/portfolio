@@ -551,7 +551,7 @@ footer ul{gap:12px}
  const limpa=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  let sel=itens[0];
  const troca=k=>{cen=k;itens=cenarios[k];sel=itens[0];$('q').value='';$('q').placeholder=cenMeta[k].ph;document.querySelectorAll('.cen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k));lista()};
- const conta=()=>{const x=sel;$('conta').innerHTML=`<h3>${x.n}</h3><dl><dt>Última compra</dt><dd>${R(x.p)}</dd><dt>${cenMeta[cen].fl} (${(x.f*100).toFixed(0)}%)</dt><dd>${R(x.fr)}</dd><dt>${cenMeta[cen].dl}</dt><dd>${R(x.d)}</dd><dt class="soma">Custo final</dt><dd class="soma">${R(x.t)}</dd></dl>
+ const conta=()=>{const x=sel;$('conta').innerHTML=`<h3>${x.n}</h3><dl><dt>Última compra</dt><dd>${R(x.p)}</dd><dt>Variável</dt><dd>${R(x.fr+x.d)}</dd><dt class="soma">Custo final</dt><dd class="soma">${R(x.t)}</dd></dl>
   <table><thead><tr><th>Compra</th><th class="n">Qtd.</th><th class="n">Unitário</th></tr></thead><tbody>${x.h.map(a=>`<tr><td>${a[0]}</td><td class="n">${a[1].toLocaleString('pt-BR')}</td><td class="n">${R(a[2])}</td></tr>`).join('')}<tr><td colspan="2"><b>Média</b></td><td class="n"><b>${R(x.m)}</b></td></tr></tbody></table>`};
  const lista=()=>{const q=limpa($('q').value).split(/\s+/).filter(Boolean),r=itens.filter(x=>q.every(t=>limpa(x.n).includes(t)));
   if(r.length&&!r.includes(sel))sel=r[0];
