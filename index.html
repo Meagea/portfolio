@@ -359,6 +359,10 @@ footer ul{gap:12px}
 .seta-p.ant{left:-8px}.seta-p.prox{right:-8px}
 .heroi2.px{image-rendering:pixelated;height:86%!important;filter:drop-shadow(0 6px 0 #00000055)}
 .arco.peq .heroi2.cena{height:88%;width:68%;left:50%;bottom:6%;object-fit:cover;border-radius:3px;border:2px solid #f0a24acc;box-shadow:0 0 28px #f0a24a55}
+.cens{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.cen{min-height:36px;padding:0 14px;border:1px solid #f0a24a66;border-radius:3px;background:#150c07cc;color:#f5c27d;font:800 11px/1 Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.cen:hover{border-color:#f0a24a}.cen[aria-pressed=true]{background:linear-gradient(180deg,#f5c27d,#d98a2f);color:#1a0d05;border-color:#f5c27d}.cen:focus-visible{outline:3px solid #f5c27d;outline-offset:2px}
+.cens{align-items:center}.cen-r{font:800 11px/1 Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:#f0a24a;margin-right:4px}
+.dividido>div:first-child{min-width:0}.dividido table{width:100%;table-layout:auto}.dividido td.some{font-size:.92em;white-space:nowrap}.dividido th,.dividido td{padding-left:10px;padding-right:10px}.dividido td.n,.dividido th.n{white-space:nowrap}
+@media(max-width:1180px){.dividido .un{display:none}}
 </style>
 </head>
 <body>
@@ -415,16 +419,16 @@ footer ul{gap:12px}
 <section class="faixa claro" id="precos"><div class="meio">
  <div class="abre">
   <h2>Tabela de Preço</h2>
-  <p>Quanto custa esse insumo, já entregue? Esta ferramenta calcula o custo final do insumo a partir das compras reais, somando frete e descarga. Serve para orçar e para negociar.</p>
+  <p>Quanto custa esse item, já entregue? Esta ferramenta calcula o custo final a partir das compras reais, somando frete, impostos e custos extras. Funciona para obra, indústria, varejo, licenças de TI e material de marketing. Serve para orçar e para negociar.</p>
  </div>
  <div class="tela">
-  <div class="topo"><div class="busca"><label for="q">Pesquisar insumo</label><input id="q" type="search" placeholder="Cimento, aço, bloco..." autocomplete="off"></div></div>
+  <div class="topo"><div class="cens" role="group" aria-label="Cenário da demonstração"><span class="cen-r">Cenário:</span><button class="cen" type="button" data-c="cons" aria-pressed="true">Construção civil</button><button class="cen" type="button" data-c="ind" aria-pressed="false">Indústria</button><button class="cen" type="button" data-c="vr" aria-pressed="false">Varejo</button><button class="cen" type="button" data-c="ti" aria-pressed="false">Tecnologia</button><button class="cen" type="button" data-c="mk" aria-pressed="false">Marketing</button></div><div class="busca"><label for="q">Pesquisar item</label><input id="q" type="search" placeholder="Cimento, aço, bloco..." autocomplete="off"></div></div>
   <div class="corpo dividido">
-   <div><table><thead><tr><th>Insumo</th><th class="some">Unidade</th><th class="n some">Último preço</th><th class="n some">Variação</th><th class="n">Custo final</th></tr></thead><tbody id="linhas"></tbody></table><p id="vazio" hidden>Nenhum insumo com esse nome. Tente "cimento" ou "aço".</p></div>
+   <div><table><thead><tr><th>Item</th><th class="some un">Unidade</th><th class="n some">Último preço</th><th class="n some">Variação</th><th class="n">Custo final</th></tr></thead><tbody id="linhas"></tbody></table><p id="vazio" hidden>Nenhum item com esse nome. Tente outro termo.</p></div>
    <div class="conta" id="conta" aria-live="polite"></div>
   </div>
  </div>
- <p class="nota">Demonstração com insumos e valores fictícios. Busque ou clique em um insumo para abrir a conta.</p>
+ <p class="nota">Demonstração com itens e valores fictícios. Troque o cenário, busque ou clique em um item para abrir a conta.</p>
  <div class="fatos">
   <article><h3>Preço com memória</h3><p>Média das cinco últimas compras, ponderada pela quantidade, com a origem de cada valor à vista.</p></article>
   <article><h3>Hoje ou no fechamento</h3><p>Uma visão mostra os últimos três meses. A outra preserva os períodos encerrados como foram fechados.</p></article>
@@ -503,25 +507,58 @@ footer ul{gap:12px}
  abre(0);
 
  // Tabela de Preço: insumos e valores fictícios. f = frete, d = descarga por unidade, h = [mês, quantidade, unitário]
- const itens=[
-  {n:'Cimento CP II 50 kg',u:'saco',f:.04,d:.35,h:[['Jun',400,36.9],['Mai',600,36.2],['Abr',350,35.8],['Mar',500,35.1],['Fev',450,34.9]]},
-  {n:'Aço CA-50 10 mm',u:'kg',f:.03,d:.08,h:[['Jun',5200,6.45],['Mai',4800,6.7],['Abr',6100,6.82],['Mar',3900,6.9],['Fev',5000,6.88]]},
-  {n:'Bloco cerâmico 14 x 19 x 29 cm',u:'un.',f:.09,d:.05,h:[['Jun',12000,1.82],['Mai',9000,1.79],['Abr',15000,1.74],['Mar',8000,1.76],['Fev',11000,1.71]]},
-  {n:'Concreto usinado 30 MPa',u:'m³',f:0,d:0,h:[['Jun',84,498],['Mai',120,492],['Abr',96,489],['Mar',60,495],['Fev',110,480]]},
-  {n:'Areia média lavada',u:'m³',f:.12,d:0,h:[['Jun',45,118],['Mai',60,121],['Abr',38,120],['Mar',52,116],['Fev',40,115]]},
-  {n:'Argamassa AC-III 20 kg',u:'saco',f:.05,d:.2,h:[['Jun',300,33.4],['Mai',240,34.1],['Abr',420,34.6],['Mar',260,34],['Fev',310,33.8]]}];
+ const cenarios={
+  cons:[
+   {n:'Cimento CP II 50 kg',u:'saco',f:.04,d:.35,h:[['Jun',400,36.9],['Mai',600,36.2],['Abr',350,35.8],['Mar',500,35.1],['Fev',450,34.9]]},
+   {n:'Aço CA-50 10 mm',u:'kg',f:.03,d:.08,h:[['Jun',5200,6.45],['Mai',4800,6.7],['Abr',6100,6.82],['Mar',3900,6.9],['Fev',5000,6.88]]},
+   {n:'Bloco cerâmico 14 x 19 x 29 cm',u:'un.',f:.09,d:.05,h:[['Jun',12000,1.82],['Mai',9000,1.79],['Abr',15000,1.74],['Mar',8000,1.76],['Fev',11000,1.71]]},
+   {n:'Concreto usinado 30 MPa',u:'m³',f:0,d:0,h:[['Jun',84,498],['Mai',120,492],['Abr',96,489],['Mar',60,495],['Fev',110,480]]},
+   {n:'Areia média lavada',u:'m³',f:.12,d:0,h:[['Jun',45,118],['Mai',60,121],['Abr',38,120],['Mar',52,116],['Fev',40,115]]},
+   {n:'Argamassa AC-III 20 kg',u:'saco',f:.05,d:.2,h:[['Jun',300,33.4],['Mai',240,34.1],['Abr',420,34.6],['Mar',260,34],['Fev',310,33.8]]}],
+  ti:[
+   {n:'Licença de escritório e e-mail',u:'usuário/mês',f:.05,d:0,h:[['Jun',120,48.9],['Mai',120,48.9],['Abr',115,47.5],['Mar',110,47.5],['Fev',110,46]]},
+   {n:'Licença de BI, painéis',u:'usuário/mês',f:.05,d:0,h:[['Jun',40,82],['Mai',40,82],['Abr',35,82],['Mar',35,79],['Fev',30,79]]},
+   {n:'Antivírus corporativo',u:'disp./ano',f:.05,d:12,h:[['Jun',150,94],['Mai',150,94],['Abr',140,91],['Mar',140,91],['Fev',120,88]]},
+   {n:'Licença de ERP, módulo financeiro',u:'usuário/mês',f:.05,d:180,h:[['Jun',25,310],['Mai',25,310],['Abr',22,298],['Mar',22,298],['Fev',20,285]]},
+   {n:'Backup em nuvem, 1 TB',u:'TB/mês',f:.05,d:0,h:[['Jun',12,215],['Mai',12,215],['Abr',10,205],['Mar',10,205],['Fev',8,198]]},
+   {n:'Licença de design e edição',u:'usuário/mês',f:.05,d:0,h:[['Jun',15,132],['Mai',15,128],['Abr',15,128],['Mar',12,125],['Fev',12,125]]}],
+  vr:[
+   {n:'Arroz tipo 1, fardo 6 x 5 kg',u:'fardo',f:.03,d:.4,h:[['Jun',300,142.5],['Mai',260,139],['Abr',320,136.8],['Mar',280,138.2],['Fev',250,135]]},
+   {n:'Óleo de soja 900 ml, caixa 20 un.',u:'caixa',f:.03,d:.4,h:[['Jun',180,148],['Mai',200,152],['Abr',150,155],['Mar',170,151],['Fev',160,146]]},
+   {n:'Refrigerante 2 L, fardo 6 un.',u:'fardo',f:.04,d:.3,h:[['Jun',500,38.9],['Mai',450,38.2],['Abr',520,37.5],['Mar',480,37.9],['Fev',400,38.6]]},
+   {n:'Papel higiênico, fardo 64 rolos',u:'fardo',f:.04,d:.3,h:[['Jun',120,68.4],['Mai',100,66.9],['Abr',140,67.5],['Mar',110,69],['Fev',90,70.2]]},
+   {n:'Detergente 500 ml, caixa 24 un.',u:'caixa',f:.03,d:.3,h:[['Jun',220,41.8],['Mai',180,42.5],['Abr',200,42],['Mar',160,41.2],['Fev',190,40.7]]},
+   {n:'Sacola plástica reforçada, pacote 1.000',u:'pacote',f:.05,d:0,h:[['Jun',60,96],['Mai',50,94.5],['Abr',70,93],['Mar',40,95],['Fev',55,97.4]]}],
+  mk:[
+   {n:'Papel sulfite A4 75 g',u:'resma',f:.04,d:.6,h:[['Jun',200,26.9],['Mai',150,27.4],['Abr',220,27.9],['Mar',180,27.2],['Fev',160,26.5]]},
+   {n:'Cartão de visita 4x4, couchê 300 g',u:'milheiro',f:.03,d:0,h:[['Jun',6,148],['Mai',4,152],['Abr',5,150],['Mar',4,155],['Fev',6,149]]},
+   {n:'Banner em lona 80 x 120 cm',u:'un.',f:.05,d:0,h:[['Jun',40,58],['Mai',25,59],['Abr',30,61],['Mar',20,60],['Fev',35,57]]},
+   {n:'Caneta personalizada',u:'un.',f:.06,d:0,h:[['Jun',2000,2.85],['Mai',1500,2.9],['Abr',2500,2.95],['Mar',1000,3.1],['Fev',1800,3.05]]},
+   {n:'Camiseta personalizada, algodão',u:'un.',f:.04,d:0,h:[['Jun',300,31.5],['Mai',250,32],['Abr',400,33.2],['Mar',200,32.8],['Fev',350,31]]},
+   {n:'Folder A5 couchê 150 g',u:'milheiro',f:.03,d:0,h:[['Jun',10,385],['Mai',8,392],['Abr',12,398],['Mar',6,405],['Fev',9,390]]}],
+  ind:[
+   {n:'Aço inox 304, chapa 2 mm',u:'kg',f:.04,d:.12,h:[['Jun',2400,24.8],['Mai',1800,24.1],['Abr',2600,23.6],['Mar',2200,23.9],['Fev',2000,24.5]]},
+   {n:'Resina PEAD, grânulos',u:'kg',f:.05,d:.04,h:[['Jun',9000,8.35],['Mai',7500,8.1],['Abr',10000,8.2],['Mar',8200,8.45],['Fev',8800,8.6]]},
+   {n:'Válvula esfera 1" inox',u:'un.',f:.04,d:0,h:[['Jun',60,186],['Mai',40,182],['Abr',50,178],['Mar',45,180],['Fev',35,184]]},
+   {n:'O-ring NBR 50 x 3 mm',u:'un.',f:.04,d:0,h:[['Jun',800,1.95],['Mai',600,1.92],['Abr',1000,1.88],['Mar',700,1.9],['Fev',900,1.96]]},
+   {n:'Rolamento 6205 2RS',u:'un.',f:.04,d:0,h:[['Jun',120,27.4],['Mai',90,27.9],['Abr',150,28.5],['Mar',100,28.1],['Fev',110,27.6]]},
+   {n:'Óleo hidráulico ISO 68, balde 20 L',u:'balde',f:.05,d:0,h:[['Jun',36,512],['Mai',30,498],['Abr',40,505],['Mar',24,520],['Fev',32,508]]}]};
+ const cenMeta={cons:{ph:'Cimento, aço, bloco...',fl:'Frete',dl:'Descarga'},ti:{ph:'Licença, backup, antivírus...',fl:'Impostos',dl:'Implantação'},vr:{ph:'Arroz, óleo, refrigerante...',fl:'Frete',dl:'Descarga'},mk:{ph:'Papel, banner, camiseta...',fl:'Frete',dl:'Arte e acabamento'},ind:{ph:'Válvula, o-ring, rolamento...',fl:'Frete',dl:'Manuseio'}};
+ let itens=cenarios.cons,cen='cons';
  const R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),P=v=>(v>0?'+':'')+v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
  const cent=v=>Math.round(v*100+1e-6)/100;
- for(const x of itens){x.p=x.h[0][2];x.fr=cent(x.p*x.f);x.t=cent(x.p+x.fr+x.d);x.m=x.h.reduce((s,a)=>s+a[1]*a[2],0)/x.h.reduce((s,a)=>s+a[1],0);x.v=(x.p/x.m-1)*100}
+ for(const x of Object.values(cenarios).flat()){x.p=x.h[0][2];x.fr=cent(x.p*x.f);x.t=cent(x.p+x.fr+x.d);x.m=x.h.reduce((s,a)=>s+a[1]*a[2],0)/x.h.reduce((s,a)=>s+a[1],0);x.v=(x.p/x.m-1)*100}
  const limpa=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  let sel=itens[0];
- const conta=()=>{const x=sel;$('conta').innerHTML=`<h3>${x.n}</h3><dl><dt>Última compra</dt><dd>${R(x.p)}</dd><dt>Frete (${(x.f*100).toFixed(0)}%)</dt><dd>${R(x.fr)}</dd><dt>Descarga</dt><dd>${R(x.d)}</dd><dt class="soma">Custo final</dt><dd class="soma">${R(x.t)}</dd></dl>
-  <table><thead><tr><th>Compra</th><th class="n">Qtd.</th><th class="n">Unitário</th></tr></thead><tbody>${x.h.map(a=>`<tr><td>${a[0]}</td><td class="n">${a[1].toLocaleString('pt-BR')}</td><td class="n">${R(a[2])}</td></tr>`).join('')}<tr><td colspan="2"><b>Média ponderada</b></td><td class="n"><b>${R(x.m)}</b></td></tr></tbody></table>`};
+ const troca=k=>{cen=k;itens=cenarios[k];sel=itens[0];$('q').value='';$('q').placeholder=cenMeta[k].ph;document.querySelectorAll('.cen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===k));lista()};
+ const conta=()=>{const x=sel;$('conta').innerHTML=`<h3>${x.n}</h3><dl><dt>Última compra</dt><dd>${R(x.p)}</dd><dt>${cenMeta[cen].fl} (${(x.f*100).toFixed(0)}%)</dt><dd>${R(x.fr)}</dd><dt>${cenMeta[cen].dl}</dt><dd>${R(x.d)}</dd><dt class="soma">Custo final</dt><dd class="soma">${R(x.t)}</dd></dl>
+  <table><thead><tr><th>Compra</th><th class="n">Qtd.</th><th class="n">Unitário</th></tr></thead><tbody>${x.h.map(a=>`<tr><td>${a[0]}</td><td class="n">${a[1].toLocaleString('pt-BR')}</td><td class="n">${R(a[2])}</td></tr>`).join('')}<tr><td colspan="2"><b>Média</b></td><td class="n"><b>${R(x.m)}</b></td></tr></tbody></table>`};
  const lista=()=>{const q=limpa($('q').value).split(/\s+/).filter(Boolean),r=itens.filter(x=>q.every(t=>limpa(x.n).includes(t)));
   if(r.length&&!r.includes(sel))sel=r[0];
   $('vazio').hidden=!!r.length;$('conta').hidden=!r.length;
-  $('linhas').innerHTML=r.map(x=>`<tr${x===sel?' class="on"':''}><td><button class="item" type="button" data-i="${itens.indexOf(x)}" aria-pressed="${x===sel}">${x.n}</button></td><td class="some">${x.u}</td><td class="n some">${R(x.p)}</td><td class="n some">${P(x.v)}</td><td class="n final">${R(x.t)}</td></tr>`).join('');conta()};
+  $('linhas').innerHTML=r.map(x=>`<tr${x===sel?' class="on"':''}><td><button class="item" type="button" data-i="${itens.indexOf(x)}" aria-pressed="${x===sel}">${x.n}</button></td><td class="some un">${x.u}</td><td class="n some">${R(x.p)}</td><td class="n some">${P(x.v)}</td><td class="n final">${R(x.t)}</td></tr>`).join('');conta()};
  $('q').oninput=lista;
+ document.querySelectorAll('.cen').forEach(b=>b.onclick=()=>troca(b.dataset.c));
  $('linhas').onclick=e=>{const b=e.target.closest('.item');if(b){sel=itens[b.dataset.i];lista();$('linhas').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
  lista();
 }
